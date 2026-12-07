@@ -23,7 +23,7 @@ jobs:
       - name: Fetch API data and render dashboard
         run: python scripts/update_profile_readme.py
         env:
-          GH_PROFILE_TOKEN: ${{ secrets.GH_PROFILE_TOKEN }}
+          GH_PROFILE_TOKEN: ${{ github.token }}
       - name: Commit changed dashboard
         run: |
           git config user.name "github-actions[bot]"

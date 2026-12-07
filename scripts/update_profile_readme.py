@@ -140,7 +140,7 @@ def svg_header(profile: dict, stats: dict, weather: str, languages: list[str]):
     labels = [
         ("PUBLIC REPOS", str(stats["repos"])),
         ("STARS", str(stats["stars"])),
-        ("CONTRIBUTIONS THIS YEAR", str(stats["contributions"])),
+        ("PUBLIC CONTRIBUTIONS THIS YEAR", str(stats["contributions"])),
         ("FOLLOWERS", str(stats["followers"])),
     ]
     metrics = "".join(
@@ -245,18 +245,18 @@ def render_live_section(profile: dict, repos: list, events: list, contributions:
     return f'''{START}
 <div align="center">
   <img src="assets/profile-dashboard.svg" width="100%" alt="Live pixel-art GitHub profile dashboard" />
-  <p><sub>GitHub activity, repository data, contribution history, and live Delhi weather — refreshed daily.</sub></p>
+  <p><sub>Public GitHub activity, repository data, contribution history, and live Delhi weather — refreshed daily.</sub></p>
 </div>
 
 <table>
-  <tr><th>COMMITS · {year}</th><th>PULL REQUESTS · {year}</th><th>STARS</th><th>BEST STREAK · {year}</th></tr>
+  <tr><th>PUBLIC COMMITS · {year}</th><th>PUBLIC PULL REQUESTS · {year}</th><th>STARS</th><th>PUBLIC BEST STREAK · {year}</th></tr>
   <tr><td align="center"><strong>{contributions['totalCommitContributions']}</strong></td><td align="center"><strong>{contributions['totalPullRequestContributions']}</strong></td><td align="center"><strong>{stars}</strong></td><td align="center"><strong>{best} days</strong></td></tr>
 </table>
 
 ### ▸ PROJECTS FROM GITHUB
 <table>{''.join(project_rows)}</table>
 
-### ▸ ACTIVITY · {year}
+### ▸ PUBLIC ACTIVITY · {year}
 <img src="assets/contribution-heatmap.svg" width="100%" alt="GitHub contribution activity heatmap for {year}" />
 
 **Current streak:** {current} days · **Contributions this year:** {calendar['totalContributions']}

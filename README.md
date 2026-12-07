@@ -99,6 +99,6 @@ I'm always interested in discussing AI research, engineering projects, hackathon
 [![Email](https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:govindupadhyay1307@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/govindupadhyay13)
 
-<sub>Dashboard refreshes daily using GitHub API data and Open-Meteo weather. Contributions include private activity visible to the profile token; project cards show public repositories only. Set the repository Actions secret `GH_PROFILE_TOKEN` to a personal access token with `read:user` access. Never commit the token.</sub>
+<sub>Dashboard refreshes daily using public GitHub API data and Open-Meteo weather. Contribution statistics and project cards show public activity only.</sub>
 
 <p align="center"><i>Build things, learn relentlessly, and turn ideas into working systems.</i></p>
