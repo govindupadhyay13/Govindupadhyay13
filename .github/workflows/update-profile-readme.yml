@@ -1,0 +1,37 @@
+name: Update pixel-art profile dashboard
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme-update
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Fetch public API data and render pixel-art panels
+        run: python scripts/update_profile_readme.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit changed dashboard panels
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/scene.svg assets/profile.svg assets/projects.svg assets/activity.svg
+          if git diff --cached --quiet; then
+            echo "Dashboard is already up to date."
+          else
+            git commit -m "Update pixel-art profile dashboard"
+            git push
+          fi

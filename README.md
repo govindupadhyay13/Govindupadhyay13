@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/hero?username=govindupadhyay13&amp;theme=studio&amp;mode=dark" width="100%" alt="Live pixel-art studio with Govind Upadhyay's GitHub activity" />
+  <img src="assets/scene.svg" width="100%" alt="Live pixel-art studio with Govind's latest GitHub commits and Delhi weather" />
 </p>
 
 <p align="center">
-  <sub>The window shows Delhi weather, the monitor pulls my latest commits, and the shelf reflects the languages I use.</sub>
+  <sub>The window shows the weather in Delhi right now. The monitor scrolls my latest commits; the shelf holds a book for each language I use.</sub>
 </p>
 
 <p align="center">
@@ -13,19 +13,15 @@
 </p>
 
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/stats?username=govindupadhyay13&amp;theme=studio" width="100%" alt="Live GitHub profile stats and about card" />
+  <img src="assets/profile.svg" width="100%" alt="About Govind Upadhyay and live GitHub statistics" />
 </p>
 
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/stack?username=govindupadhyay13&amp;theme=studio" width="100%" alt="Live language and technology stack" />
+  <img src="assets/projects.svg" width="100%" alt="Live GitHub project cards" />
 </p>
 
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/projects?username=govindupadhyay13&amp;theme=studio" width="100%" alt="Live GitHub project cards" />
-</p>
-
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/heatmap?username=govindupadhyay13&amp;theme=studio" width="100%" alt="Live GitHub contribution activity" />
+  <img src="assets/activity.svg" width="100%" alt="Live public GitHub contribution activity" />
 </p>
 
 ## About
@@ -109,5 +105,5 @@ Hands-free computer interaction using MediaPipe, KNN classification, a React/Vit
 - **Fresources:** Contributor to a student-run resource platform.
 
 <p align="center">
-  <sub>Live sections rendered from public GitHub data by <a href="https://www.gitskins.com">GitSkins</a>.</sub>
+  <sub>Dashboard refreshes daily from public GitHub API data and Open-Meteo weather.</sub>
 </p>
