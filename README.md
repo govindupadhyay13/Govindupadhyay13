@@ -13,7 +13,7 @@
 
 ## About
 
-I'm a Software Engineering undergraduate at **Delhi Technological University (DTU)** interested in building intelligent systems that solve real-world problems. My work spans artificial intelligence, machine learning, computer vision, and backend engineering — from model experiments to end-to-end applications and research.
+I'm a Software Engineering student at Delhi Technological University focused on AI/ML, Deep Learning, NLP and Information Retrieval. I build practical AI systems using Python, PyTorch and modern Generative AI techniques, with a growing focus on LLMs, RAG, embeddings, semantic search and AI application development.
 
 - 🎓 **Education:** B.Tech in Software Engineering, Delhi Technological University.
 - 🔬 **Research:** Trustworthy AI, Earth Observation, Computer Vision, and satellite-data-based ML systems.
