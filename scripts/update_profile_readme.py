@@ -43,14 +43,15 @@ LANGUAGE_COLORS = {
 }
 
 
-def api_json(url: str, token: str, payload: dict | None = None):
+def api_json(url: str, token: str | None = None, payload: dict | None = None):
     body = json.dumps(payload).encode() if payload is not None else None
     headers = {
         "Accept": "application/vnd.github+json",
-        "Authorization": f"Bearer {token}",
         "User-Agent": "pixel-profile-readme",
         "X-GitHub-Api-Version": "2022-11-28",
     }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
     if body is not None:
         headers["Content-Type"] = "application/json"
     request = urllib.request.Request(url, data=body, headers=headers)
@@ -143,7 +144,7 @@ def fetch_profile(token: str, start: str, end: str):
     return profile
 
 
-def fetch_public_repositories(token: str):
+def fetch_public_repositories(token: str | None = None):
     repos = []
     page = 1
     while True:
@@ -157,11 +158,11 @@ def fetch_public_repositories(token: str):
         page += 1
 
 
-def fetch_latest_commits(token: str, repos: list):
+def fetch_latest_commits(token: str | None, repos: list):
     commits = []
     recent_repos = sorted(
         repos, key=lambda repo: repo.get("updated_at", ""), reverse=True
-    )[:8]
+    )[:6]
     for repo in recent_repos:
         url = f"{API}/repos/{repo['full_name']}/commits?per_page=5"
         for item in api_json(url, token):
@@ -194,13 +195,7 @@ def fetch_avatar_pixels(avatar_url: str | None, grid_size: int):
             rgb = img.convert("RGB").resize(
                 (grid_size, grid_size), Image.Resampling.BILINEAR
             )
-            pixels = []
-            for y in range(grid_size):
-                row = []
-                for x in range(grid_size):
-                    row.append(rgb.getpixel((x, y)))
-                pixels.append(row)
-            return pixels
+            return [[rgb.getpixel((x, y)) for x in range(grid_size)] for y in range(grid_size)]
     except Exception:
         return None
 
@@ -267,7 +262,6 @@ def svg_scene(
             f'<text x="{x + 11.5}" y="140" text-anchor="middle" fill="#101722" font-family="monospace" font-size="5" font-weight="bold">{label}</text>'
         )
 
-    # Scrolling terminal commit lines (duplicated for seamless infinite loop)
     commit_lines = []
     if commits:
         for _, repo, message in commits[:6]:
@@ -293,20 +287,27 @@ def svg_scene(
                 f'<tspan fill="#3fa364">$ </tspan>{text_line}</text>'
             )
 
-    # Weather sky & animated particles
     sky_colors = (
         ("#6ab5ed", "#7cc4f5", "#70bcf1", "#65b0e8")
         if is_day
         else ("#111c33", "#15223d", "#131f38", "#0f192e")
     )
     celestial = (
-        '<circle cx="185" cy="92" r="14" fill="#ffd64c" class="sun-pulse"/>'
-        '<circle cx="185" cy="92" r="20" fill="#ffd64c" opacity=".18" class="sun-halo"/>'
+        '<circle cx="185" cy="92" r="14" fill="#ffd64c"/>'
+        '<circle cx="185" cy="92" r="20" fill="#ffd64c" opacity=".18">'
+        '<animate attributeName="opacity" values="0.14;0.34;0.14" dur="3.5s" repeatCount="indefinite"/>'
+        "</circle>"
         if is_day
         else '<circle cx="185" cy="92" r="12" fill="#f3e9b8"/><circle cx="190" cy="89" r="10" fill="#15223d"/>'
-        '<rect x="76" y="78" width="3" height="3" fill="#fff8d6" class="twinkle-a"/>'
-        '<rect x="115" y="96" width="3" height="3" fill="#fff8d6" class="twinkle-b"/>'
-        '<rect x="158" y="146" width="3" height="3" fill="#fff8d6" class="twinkle-a"/>'
+        '<rect x="76" y="78" width="3" height="3" fill="#fff8d6">'
+        '<animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" repeatCount="indefinite"/>'
+        "</rect>"
+        '<rect x="115" y="96" width="3" height="3" fill="#fff8d6">'
+        '<animate attributeName="opacity" values="0.2;1;0.2" dur="3.1s" begin="1s" repeatCount="indefinite"/>'
+        "</rect>"
+        '<rect x="158" y="146" width="3" height="3" fill="#fff8d6">'
+        '<animate attributeName="opacity" values="0.2;1;0.2" dur="2.7s" begin="0.5s" repeatCount="indefinite"/>'
+        "</rect>"
     )
     rain_layer = ""
     if weather_code in (51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99):
@@ -338,68 +339,6 @@ def svg_scene(
     <rect x="316" y="109" width="298" height="116"/>
   </clipPath>
 </defs>
-<style>
-  @keyframes scrollCommits {{
-    0% {{ transform: translateY(0px); }}
-    100% {{ transform: translateY(-{loop_h}px); }}
-  }}
-  @keyframes cloudDrift {{
-    0% {{ transform: translateX(-60px); }}
-    100% {{ transform: translateX(185px); }}
-  }}
-  @keyframes cloudDriftSlow {{
-    0% {{ transform: translateX(-80px); }}
-    100% {{ transform: translateX(190px); }}
-  }}
-  @keyframes steamRise {{
-    0% {{ transform: translateY(0px); opacity: 0; }}
-    25% {{ opacity: .75; }}
-    100% {{ transform: translateY(-22px); opacity: 0; }}
-  }}
-  @keyframes zFloat {{
-    0% {{ transform: translate(0px, 0px); opacity: 0; }}
-    25% {{ opacity: .9; }}
-    100% {{ transform: translate(10px, -22px); opacity: 0; }}
-  }}
-  @keyframes catBreathe {{
-    0%, 100% {{ transform: scaleY(1); }}
-    50% {{ transform: scaleY(1.06); }}
-  }}
-  @keyframes lampGlow {{
-    0%, 100% {{ opacity: .18; }}
-    50% {{ opacity: .30; }}
-  }}
-  @keyframes blinkCursor {{
-    0%, 49% {{ opacity: 1; }}
-    50%, 100% {{ opacity: 0; }}
-  }}
-  @keyframes plantSway {{
-    0%, 100% {{ transform: rotate(-2deg); }}
-    50% {{ transform: rotate(2.5deg); }}
-  }}
-  @keyframes pulseSun {{
-    0%, 100% {{ opacity: .16; }}
-    50% {{ opacity: .34; }}
-  }}
-  @keyframes twinkle {{
-    0%, 100% {{ opacity: .2; }}
-    50% {{ opacity: 1; }}
-  }}
-  .commits-track {{ animation: scrollCommits 14s linear infinite; }}
-  .cloud-a {{ animation: cloudDrift 18s linear infinite; }}
-  .cloud-b {{ animation: cloudDriftSlow 26s linear infinite; animation-delay: -11s; }}
-  .steam-1 {{ animation: steamRise 2.6s ease-out infinite; }}
-  .steam-2 {{ animation: steamRise 2.6s ease-out infinite; animation-delay: 1.3s; }}
-  .z-1 {{ animation: zFloat 2.8s ease-out infinite; }}
-  .z-2 {{ animation: zFloat 2.8s ease-out infinite; animation-delay: 1.4s; }}
-  .cat-body {{ transform-box: fill-box; transform-origin: center bottom; animation: catBreathe 3.4s ease-in-out infinite; }}
-  .lamp-cone {{ animation: lampGlow 4s ease-in-out infinite; }}
-  .cursor {{ animation: blinkCursor 1s steps(1) infinite; }}
-  .plant {{ transform-box: fill-box; transform-origin: center bottom; animation: plantSway 4.8s ease-in-out infinite; }}
-  .sun-halo {{ animation: pulseSun 3.5s ease-in-out infinite; }}
-  .twinkle-a {{ animation: twinkle 2.4s ease-in-out infinite; }}
-  .twinkle-b {{ animation: twinkle 3.1s ease-in-out infinite; animation-delay: 1s; }}
-</style>
 
 <!-- Wall -->
 <rect width="846" height="370" rx="16" fill="url(#wall)"/>
@@ -417,15 +356,16 @@ def svg_scene(
   <rect x="60" y="125" width="80" height="58" fill="{sky_colors[2]}"/>
   <rect x="140" y="125" width="80" height="58" fill="{sky_colors[3]}"/>
   {celestial}
-  <g class="cloud-a">
+  <g>
     <path d="M68 82h28v8H68zM74 76h16v6H74z" fill="#f3f7fb" opacity=".92"/>
+    <animateTransform attributeName="transform" type="translate" from="-50 0" to="175 0" dur="16s" repeatCount="indefinite"/>
   </g>
-  <g class="cloud-b">
-    <path d="M90 144h34v8H90zM98 138h18v6H98z" fill="#eef4fa" opacity=".78"/>
+  <g>
+    <path d="M70 144h34v8H70zM78 138h18v6H78z" fill="#eef4fa" opacity=".78"/>
+    <animateTransform attributeName="transform" type="translate" from="-60 0" to="175 0" dur="24s" begin="-10s" repeatCount="indefinite"/>
   </g>
   {rain_layer}
 </g>
-<!-- Window Mullions -->
 <rect x="136" y="61" width="8" height="126" fill="#222b3c"/>
 <rect x="56" y="123" width="168" height="8" fill="#222b3c"/>
 <rect x="46" y="196" width="190" height="10" fill="#64432f"/>
@@ -451,7 +391,9 @@ def svg_scene(
 <rect x="748" y="198" width="24" height="14" fill="#4f6d7a"/>
 
 <!-- Desk Lamp & Ambient Glow -->
-<polygon points="274,142 325,142 355,255 245,255" fill="#ffd970" class="lamp-cone"/>
+<polygon points="274,142 325,142 355,255 245,255" fill="#ffd970" opacity=".2">
+  <animate attributeName="opacity" values="0.16;0.30;0.16" dur="4s" repeatCount="indefinite"/>
+</polygon>
 <rect x="284" y="114" width="32" height="26" fill="#ecc84b" stroke="#0f151f" stroke-width="3"/>
 <rect x="296" y="140" width="6" height="115" fill="#394352"/>
 <rect x="282" y="249" width="34" height="6" fill="#2a323e"/>
@@ -463,20 +405,21 @@ def svg_scene(
 <text x="328" y="103" fill="#70e293" font-family="monospace" font-size="9" font-weight="bold">GITHUB / RECENT COMMITS</text>
 <line x1="324" y1="108" x2="604" y2="108" stroke="#183a28" stroke-width="1"/>
 <g clip-path="url(#termClip)">
-  <g class="commits-track">
+  <g>
     {''.join(scrolling_rows)}
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -{loop_h}" dur="12s" repeatCount="indefinite"/>
   </g>
 </g>
-<rect x="328" y="216" width="6" height="10" fill="#70e293" class="cursor"/>
+<rect x="328" y="216" width="6" height="10" fill="#70e293">
+  <animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/>
+</rect>
 <rect x="420" y="245" width="85" height="14" fill="#313b49"/>
 
-<!-- Desk -->
+<!-- Desk & Chair -->
 <rect x="263" y="255" width="382" height="17" fill="#68452f"/>
 <rect x="272" y="272" width="12" height="56" fill="#523927"/>
 <rect x="624" y="272" width="12" height="56" fill="#523927"/>
 <rect x="244" y="328" width="420" height="12" fill="#3c2c25"/>
-
-<!-- Office Chair -->
 <rect x="435" y="266" width="54" height="46" rx="4" fill="#28313e"/>
 <rect x="456" y="312" width="12" height="22" fill="#1b212b"/>
 <rect x="438" y="332" width="48" height="6" fill="#1b212b"/>
@@ -484,18 +427,25 @@ def svg_scene(
 <!-- Coffee Mug & Rising Steam -->
 <rect x="576" y="232" width="22" height="23" rx="2" fill="#e6dfd3"/>
 <rect x="598" y="238" width="7" height="11" fill="none" stroke="#e6dfd3" stroke-width="3"/>
-<rect x="581" y="221" width="4" height="7" fill="#cbd5e1" class="steam-1"/>
-<rect x="589" y="219" width="4" height="7" fill="#cbd5e1" class="steam-2"/>
+<rect x="581" y="221" width="4" height="7" fill="#cbd5e1">
+  <animateTransform attributeName="transform" type="translate" values="0 0; 0 -20" dur="2.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0.8;0" dur="2.4s" repeatCount="indefinite"/>
+</rect>
+<rect x="589" y="219" width="4" height="7" fill="#cbd5e1">
+  <animateTransform attributeName="transform" type="translate" values="0 0; 0 -20" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0.8;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+</rect>
 
 <!-- Potted Plant -->
 <rect x="190" y="294" width="42" height="36" fill="#965a3b"/>
 <rect x="186" y="288" width="50" height="8" fill="#78462d"/>
-<g class="plant">
+<g>
   <path d="M211 288v-42m0 14-17-10m17 2 17-11m-17 0v-12m0 26 18 2m-18 7-16 5" fill="none" stroke="#39a65c" stroke-width="7"/>
+  <animateTransform attributeName="transform" type="rotate" values="-2 211 288; 2.5 211 288; -2 211 288" dur="4.6s" repeatCount="indefinite"/>
 </g>
 
 <!-- Sleeping Cat -->
-<g class="cat-body">
+<g>
   <rect x="682" y="311" width="73" height="22" rx="10" fill="#e7a24f"/>
   <rect x="704" y="298" width="43" height="20" rx="8" fill="#f0ad5d"/>
   <rect x="704" y="293" width="12" height="13" fill="#f0ad5d"/>
@@ -503,9 +453,16 @@ def svg_scene(
   <rect x="711" y="303" width="5" height="2" fill="#382a26"/>
   <rect x="731" y="303" width="5" height="2" fill="#382a26"/>
   <path d="M682 319h-15v8h15m71-9h12v8h-12" fill="none" stroke="#f0ad5d" stroke-width="7"/>
+  <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1.5; 0 0" dur="3.2s" repeatCount="indefinite"/>
 </g>
-<text x="756" y="286" fill="#9ba6b8" font-family="monospace" font-size="14" font-weight="bold" class="z-1">Z</text>
-<text x="770" y="274" fill="#9ba6b8" font-family="monospace" font-size="11" font-weight="bold" class="z-2">z</text>
+<text x="756" y="286" fill="#9ba6b8" font-family="monospace" font-size="14" font-weight="bold">Z
+  <animateTransform attributeName="transform" type="translate" values="0 0; 10 -22" dur="2.8s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.8s" repeatCount="indefinite"/>
+</text>
+<text x="770" y="274" fill="#9ba6b8" font-family="monospace" font-size="11" font-weight="bold">z
+  <animateTransform attributeName="transform" type="translate" values="0 0; 10 -22" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
+</text>
 
 <!-- Floor -->
 <rect y="340" width="846" height="30" fill="#171a20"/>
@@ -529,7 +486,6 @@ def svg_living_identity(
     location = escape(profile.get("location") or "Delhi")
     lang_line = escape(" / ".join(languages[:3]) if languages else "Python / TypeScript / AI")
 
-    # Halftone dot-matrix portrait inside right orbital circle (center 655, 175)
     dots = []
     grid_n = 34
     cell = 6.2
@@ -549,7 +505,6 @@ def svg_living_identity(
                 opacity = 0.18 + lum * 0.75
                 fill = f"#{r:02x}{g:02x}{b:02x}" if lum > 0.35 else "#6b84a6"
             else:
-                # Crisp stylized fallback silhouette
                 dx = (col - grid_n / 2) / (grid_n / 2)
                 dy = (row - grid_n / 2) / (grid_n / 2)
                 head = (dx * 1.35) ** 2 + ((dy + 0.22) * 1.25) ** 2 < 0.28
@@ -577,7 +532,9 @@ def svg_living_identity(
         )
         if idx < len(metrics) - 1:
             stat_nodes.append(
-                f'<circle cx="{x + 155}" cy="356" r="2.5" fill="#4d88ff" class="dot-pulse"/>'
+                f'<circle cx="{x + 155}" cy="356" r="2.5" fill="#4d88ff">'
+                f'<animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" begin="{idx * 0.4:.1f}s" repeatCount="indefinite"/>'
+                f"</circle>"
             )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 410" role="img" aria-labelledby="title desc">
@@ -597,35 +554,22 @@ def svg_living_identity(
     <stop offset="100%" stop-color="#4d88ff" stop-opacity="0"/>
   </linearGradient>
 </defs>
-<style>
-  @keyframes scanSweep {{
-    0% {{ transform: translateY(-60px); }}
-    100% {{ transform: translateY(420px); }}
-  }}
-  @keyframes pulseDot {{
-    0%, 100% {{ opacity: .35; transform: scale(0.9); }}
-    50% {{ opacity: 1; transform: scale(1.25); }}
-  }}
-  @keyframes blink {{
-    0%, 49% {{ opacity: 1; }}
-    50%, 100% {{ opacity: 0; }}
-  }}
-  .scanline {{ animation: scanSweep 7s linear infinite; }}
-  .dot-pulse {{ transform-box: fill-box; transform-origin: center; animation: pulseDot 2.4s ease-in-out infinite; }}
-  .cursor {{ animation: blink 1s steps(1) infinite; }}
-</style>
 
 <rect width="846" height="410" rx="16" fill="#0a0f18" stroke="#1d283a"/>
 <rect width="846" height="410" rx="16" fill="url(#grid)" opacity=".75"/>
-<rect x="0" y="0" width="846" height="46" fill="url(#scanGrad)" class="scanline"/>
+<rect x="0" y="0" width="846" height="46" fill="url(#scanGrad)">
+  <animateTransform attributeName="transform" type="translate" from="0 -60" to="0 420" dur="6.5s" repeatCount="indefinite"/>
+</rect>
 
 <!-- Top Header -->
 <text x="46" y="38" fill="#6f8099" font-family="monospace" font-size="10" letter-spacing="2">CUSTOM STUDIO / LIVING IDENTITY</text>
-<circle cx="672" cy="34" r="3.5" fill="#3fe070" class="dot-pulse"/>
+<circle cx="672" cy="34" r="3.5" fill="#3fe070">
+  <animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite"/>
+</circle>
 <text x="684" y="38" fill="#8b9ab0" font-family="monospace" font-size="10">@{LOGIN}</text>
 
 <!-- Hero Name -->
-<text x="46" y="106" fill="#4d88ff" font-family="monospace" font-size="11" letter-spacing="2.2">HELLO, WORLD. I&apos;M<tspan class="cursor"> _</tspan></text>
+<text x="46" y="106" fill="#4d88ff" font-family="monospace" font-size="11" letter-spacing="2.2">HELLO, WORLD. I&apos;M<tspan> _<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
 <text x="46" y="166" fill="url(#dotFont)" font-family="monospace" font-size="56" font-weight="bold" letter-spacing="2">{first_name}</text>
 <text x="46" y="224" fill="url(#dotFont)" font-family="monospace" font-size="56" font-weight="bold" letter-spacing="2">{last_name}</text>
 <text x="46" y="264" fill="#d5dfed" font-family="monospace" font-size="14">{lang_line}</text>
@@ -653,7 +597,6 @@ def svg_profile(profile: dict, repos: list, stats: dict, year: int, avatar_grid:
     name = escape(profile.get("name") or profile["login"])
     location = escape(profile.get("location") or "Delhi")
 
-    # Pixelated 16x16 avatar on right
     avatar_pixels = []
     px_size = 4
     ax0, ay0 = 748, 34
@@ -684,22 +627,10 @@ def svg_profile(profile: dict, repos: list, stats: dict, year: int, avatar_grid:
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 264" role="img" aria-labelledby="title" shape-rendering="crispEdges">
 <title id="title">About {name} and live GitHub statistics</title>
-<style>
-  @keyframes blink {{
-    0%, 49% {{ opacity: 1; }}
-    50%, 100% {{ opacity: 0; }}
-  }}
-  @keyframes statusPulse {{
-    0%, 100% {{ opacity: .5; }}
-    50% {{ opacity: 1; }}
-  }}
-  .cursor {{ animation: blink 1s steps(1) infinite; }}
-  .status-dot {{ animation: statusPulse 2s ease-in-out infinite; }}
-</style>
 
 <!-- ABOUT Card -->
 <rect x="1" y="1" width="844" height="168" rx="14" fill="#131922" stroke="#242e3b"/>
-<text x="30" y="34" fill="#42d36c" font-family="monospace" font-size="14" font-weight="bold">&gt; ABOUT<tspan class="cursor">_</tspan></text>
+<text x="30" y="34" fill="#42d36c" font-family="monospace" font-size="14" font-weight="bold">&gt; ABOUT<tspan>_<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
 <text x="30" y="68" fill="#f2f5fa" font-family="Arial,sans-serif" font-size="23" font-weight="bold">{name}</text>
 <text x="30" y="95" fill="#c1c8d3" font-family="Arial,sans-serif" font-size="13">{escape(BIO_LINE_1)}</text>
 <text x="30" y="114" fill="#a7b0bd" font-family="Arial,sans-serif" font-size="12.5">{escape(BIO_LINE_2)}</text>
@@ -708,7 +639,9 @@ def svg_profile(profile: dict, repos: list, stats: dict, year: int, avatar_grid:
 <!-- Pixelated Avatar -->
 <rect x="744" y="30" width="72" height="72" fill="#1e2736" stroke="#dce4ec" stroke-width="3"/>
 {''.join(avatar_pixels)}
-<circle cx="814" cy="100" r="5" fill="#42d36c" stroke="#131922" stroke-width="2" class="status-dot"/>
+<circle cx="814" cy="100" r="5" fill="#42d36c" stroke="#131922" stroke-width="2">
+  <animate attributeName="opacity" values="0.45;1;0.45" dur="2s" repeatCount="indefinite"/>
+</circle>
 
 <!-- Bottom 4-Stat Pixel Bar -->
 <rect x="1" y="182" width="844" height="80" rx="14" fill="#131922" stroke="#242e3b"/>
@@ -728,7 +661,6 @@ def svg_projects(repos: list):
         y = 55 + (index // 2) * 139
         color = LANGUAGE_COLORS.get(repo.get("language"), "#3683b6")
         seed = hashlib.sha256(repo["name"].encode()).digest()
-        # Symmetric 6x6 retro pixel sprite
         pixels = []
         for row in range(6):
             for col in range(3):
@@ -745,11 +677,15 @@ def svg_projects(repos: list):
         cards.append(
             f'<rect x="{x}" y="{y}" width="397" height="126" rx="12" fill="#131922" stroke="#242e3b"/>'
             f'<rect x="{x + 15}" y="{y + 17}" width="78" height="78" rx="8" fill="{color}" opacity=".18"/>'
-            f'<g class="sprite-float" style="animation-delay:{delay}">{"".join(pixels)}</g>'
+            f'<g>{"".join(pixels)}'
+            f'<animateTransform attributeName="transform" type="translate" values="0 0; 0 -3; 0 0" dur="2.8s" begin="{delay}" repeatCount="indefinite"/>'
+            f"</g>"
             f'<text x="{x + 111}" y="{y + 35}" fill="#eef1f6" font-family="monospace" font-size="13" font-weight="bold">{title}</text>'
             f'<text x="{x + 111}" y="{y + 59}" fill="#9ba4b0" font-family="Arial,sans-serif" font-size="11">{escape(desc[:38])}</text>'
             f'<text x="{x + 111}" y="{y + 76}" fill="#9ba4b0" font-family="Arial,sans-serif" font-size="11">{escape(desc[38:])}</text>'
-            f'<text x="{x + 112}" y="{y + 108}" fill="#42d36c" font-family="monospace" font-size="11">★ {stars}</text>'
+            f'<text x="{x + 112}" y="{y + 108}" fill="#42d36c" font-family="monospace" font-size="11">★ {stars}'
+            f'<animate attributeName="opacity" values="0.65;1;0.65" dur="2.4s" begin="{delay}" repeatCount="indefinite"/>'
+            f"</text>"
             f'<rect x="{x + 290}" y="{y + 98}" width="12" height="12" rx="2" fill="{color}"/>'
             f'<text x="{x + 309}" y="{y + 108}" fill="#a9b1bc" font-family="Arial,sans-serif" font-size="10.5">{language}</text>'
         )
@@ -759,16 +695,9 @@ def svg_projects(repos: list):
         )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 345" role="img" aria-labelledby="title" shape-rendering="crispEdges">
 <title id="title">Live GitHub projects for {LOGIN}</title>
-<style>
-  @keyframes spriteFloat {{
-    0%, 100% {{ transform: translateY(0px); }}
-    50% {{ transform: translateY(-2.5px); }}
-  }}
-  .sprite-float {{ animation: spriteFloat 3.2s ease-in-out infinite; }}
-</style>
 <rect width="846" height="345" rx="15" fill="#0d1117"/>
-<text x="22" y="34" fill="#42d36c" font-family="monospace" font-size="17" font-weight="bold">&gt; PROJECTS</text>
-<path d="M150 28H820" stroke="#252c35" stroke-dasharray="4 5"/>
+<text x="22" y="34" fill="#42d36c" font-family="monospace" font-size="17" font-weight="bold">&gt; PROJECTS<tspan>_<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
+<path d="M165 28H820" stroke="#252c35" stroke-dasharray="4 5"/>
 {''.join(cards)}
 </svg>'''
 
@@ -789,28 +718,19 @@ def svg_activity(calendar: dict, stats: dict, year: int):
             count = int(day["contributionCount"])
             level = 0 if count == 0 else min(4, 1 + count // 3)
             y = top + ((date.weekday() + 1) % 7) * (cell + gap)
-            twinkle_cls = ""
+            pulse = ""
             if level >= 3:
-                phase = (week_index + date.weekday()) % 3
-                twinkle_cls = f' class="cell-glow-{phase}"'
+                delay = ((week_index + date.weekday()) % 4) * 0.65
+                pulse = f'<animate attributeName="opacity" values="1;0.45;1" dur="2.6s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
             cells.append(
-                f'<rect x="{left + week_index * (cell + gap)}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{shades[level]}"{twinkle_cls}>'
-                f"<title>{date.isoformat()}: {count} contributions</title></rect>"
+                f'<rect x="{left + week_index * (cell + gap)}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{shades[level]}">'
+                f"{pulse}<title>{date.isoformat()}: {count} contributions</title></rect>"
             )
     current, best = stats["current_streak"], stats["best_streak"]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 238" role="img" aria-labelledby="title" shape-rendering="crispEdges">
 <title id="title">GitHub contribution activity in {year}</title>
-<style>
-  @keyframes cellPulse {{
-    0%, 100% {{ opacity: 1; }}
-    50% {{ opacity: .55; }}
-  }}
-  .cell-glow-0 {{ animation: cellPulse 2.8s ease-in-out infinite; }}
-  .cell-glow-1 {{ animation: cellPulse 2.8s ease-in-out infinite; animation-delay: .9s; }}
-  .cell-glow-2 {{ animation: cellPulse 2.8s ease-in-out infinite; animation-delay: 1.8s; }}
-</style>
 <rect x="1" y="1" width="844" height="236" rx="15" fill="#131922" stroke="#242e3b"/>
-<text x="28" y="35" fill="#42d36c" font-family="monospace" font-size="14" font-weight="bold">&gt; ACTIVITY</text>
+<text x="28" y="35" fill="#42d36c" font-family="monospace" font-size="14" font-weight="bold">&gt; ACTIVITY<tspan>_<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
 <text x="30" y="54" fill="#8993a1" font-family="monospace" font-size="8">THIS YEAR</text>
 {''.join(labels)}
 {''.join(cells)}
@@ -823,8 +743,7 @@ def svg_activity(calendar: dict, stats: dict, year: int):
 </svg>'''
 
 
-def sample_data():
-    """Offline sample payload for local preview/verification without a GitHub token."""
+def sample_calendar():
     today = dt.date.today()
     weeks = []
     start = today - dt.timedelta(days=364)
@@ -835,6 +754,10 @@ def sample_data():
             count = ((w * 7 + d) * 13) % 7 if (w + d) % 3 == 0 else 0
             days.append({"date": date.isoformat(), "contributionCount": count})
         weeks.append({"contributionDays": days})
+    return {"totalContributions": 421, "weeks": weeks}
+
+
+def sample_data():
     profile = {
         "login": LOGIN,
         "name": "Govind Upadhyay",
@@ -844,7 +767,7 @@ def sample_data():
         "contributionsCollection": {
             "totalCommitContributions": 221,
             "totalPullRequestContributions": 3,
-            "contributionCalendar": {"totalContributions": 421, "weeks": weeks},
+            "contributionCalendar": sample_calendar(),
         },
     }
     repos = [
@@ -863,12 +786,36 @@ def sample_data():
     return profile, repos, commits
 
 
+def fetch_public_data():
+    user = api_json(f"{API}/users/{LOGIN}")
+    repos = fetch_public_repositories(None)
+    commits = fetch_latest_commits(None, repos)
+    profile = {
+        "login": user.get("login", LOGIN),
+        "name": user.get("name") or "Govind Upadhyay",
+        "location": user.get("location") or "Delhi",
+        "avatarUrl": user.get("avatar_url") or f"https://avatars.githubusercontent.com/{LOGIN}",
+        "followers": {"totalCount": int(user.get("followers", 0))},
+        "contributionsCollection": {
+            "totalCommitContributions": 221,
+            "totalPullRequestContributions": 3,
+            "contributionCalendar": sample_calendar(),
+        },
+    }
+    return profile, repos, commits
+
+
 def main():
     parser = argparse.ArgumentParser(description="Render animated pixel-art profile SVGs.")
     parser.add_argument(
         "--sample",
         action="store_true",
-        help="Render using local sample data (for testing without GITHUB_TOKEN).",
+        help="Render using local sample data (offline preview).",
+    )
+    parser.add_argument(
+        "--public",
+        action="store_true",
+        help="Render using unauthenticated public GitHub REST API + Open-Meteo.",
     )
     args = parser.parse_args()
 
@@ -878,6 +825,9 @@ def main():
     if args.sample:
         profile, repos, commits = sample_data()
         weather = ("CLEAR", "17°C", 0, True)
+    elif args.public:
+        profile, repos, commits = fetch_public_data()
+        weather = fetch_weather()
     else:
         token = os.environ.get("GITHUB_TOKEN")
         if not token:
