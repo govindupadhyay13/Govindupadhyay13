@@ -12,9 +12,11 @@
   <img src="assets/scene.svg" width="100%" alt="Live pixel-art studio with Govind's latest GitHub commits and Delhi weather" />
 </p>
 
-<p align="center">
-  <img src="assets/projects.svg" width="100%" alt="Live GitHub project cards" />
-</p>
+## Projects
+
+| [FinGuard.io](https://github.com/govindupadhyay13/FinGuard.io) | [Agentic_deep_reseacher](https://github.com/govindupadhyay13/Agentic_deep_reseacher) |
+| --- | --- |
+| [Digital_Twin](https://github.com/govindupadhyay13/Digital_Twin) | [TalkIt](https://github.com/govindupadhyay13/TalkIt) |
 
 <p align="center">
   <img src="assets/activity.svg" width="100%" alt="Live public GitHub contribution activity" />
