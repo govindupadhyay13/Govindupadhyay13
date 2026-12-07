@@ -78,8 +78,19 @@ def get_public_repositories(token: str):
         page += 1
 
 
-def get_recent_events(token: str):
-    return request_json(f"{API}/users/{LOGIN}/events/public?per_page=100", token)
+def get_latest_commits(token: str, repos: list):
+    commits = []
+    recently_updated = sorted(repos, key=lambda repo: repo.get("updated_at", ""), reverse=True)[:8]
+    for repo in recently_updated:
+        url = f"{API}/repos/{repo['full_name']}/commits?author={LOGIN}&per_page=3"
+        for item in request_json(url, token):
+            details = item.get("commit", {})
+            committer = details.get("committer") or details.get("author") or {}
+            date = committer.get("date", "")
+            if date:
+                commits.append((date, repo, item, details))
+    commits.sort(key=lambda result: result[0], reverse=True)
+    return commits[:3]
 
 
 def get_weather():
@@ -183,7 +194,7 @@ def svg_heatmap(calendar: dict):
     for wi, week in enumerate(weeks):
         for day in week.get("contributionDays", []):
             date_value = dt.date.fromisoformat(day["date"])
-            if date_value.day <= 7:
+            if date_value.day == 1:
                 month_labels.append(
                     f'<text x="{left + wi * (cell + gap)}" y="17" fill="#8290a4" font-family="monospace" font-size="8">{date_value.strftime("%b").upper()}</text>'
                 )
@@ -196,7 +207,7 @@ def svg_heatmap(calendar: dict):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title"><title id="title">GitHub contribution activity this year</title><rect width="100%" height="100%" rx="12" fill="#101722"/>{''.join(month_labels)}{''.join(rects)}<text x="{left}" y="{height - 7}" fill="#8290a4" font-family="monospace" font-size="8">LESS</text><text x="{width - 72}" y="{height - 7}" fill="#8290a4" font-family="monospace" font-size="8">MORE ▪ ▪ ▪ ▪</text></svg>'''
 
 
-def render_live_section(profile: dict, repos: list, events: list, contributions: dict, weather: str, year: int):
+def render_live_section(profile: dict, repos: list, latest_commits: list, contributions: dict, weather: str, year: int):
     calendar = contributions["contributionCalendar"]
     current, best = streaks(calendar, year)
     stars = sum(int(repo.get("stargazers_count", 0)) for repo in repos)
@@ -227,20 +238,14 @@ def render_live_section(profile: dict, repos: list, events: list, contributions:
         project_rows.append('<tr><td>No public repositories found.</td></tr>')
 
     latest = []
-    for event in events:
-        if event.get("type") != "PushEvent":
-            continue
-        repo = event.get("repo", {}).get("name", "")
-        for commit in event.get("payload", {}).get("commits", [])[:2]:
-            sha = commit.get("sha", "")
-            message = " ".join((commit.get("message") or "Commit").split())
-            latest.append(f'- [`{html.escape(sha[:7])}`](https://github.com/{repo}/commit/{sha}) **{html.escape(repo)}** — {html.escape(message[:100])}')
-            if len(latest) == 3:
-                break
-        if len(latest) == 3:
-            break
+    for _, repo, item, details in latest_commits:
+        sha = item.get("sha", "")
+        message = " ".join((details.get("message") or "Commit").split())
+        latest.append(f'- [`{html.escape(sha[:7])}`]({html.escape(item.get("html_url", ""), quote=True)}) **{html.escape(repo["name"])}** — {html.escape(message[:100])}')
     if not latest:
-        latest = ["- No recent public push events were returned by GitHub."]
+        latest = ["- No recent public commits were returned by GitHub."]
+    current_label = f"{current} day" + ("" if current == 1 else "s")
+    best_label = f"{best} day" + ("" if best == 1 else "s")
 
     return f'''{START}
 <div align="center">
@@ -250,7 +255,7 @@ def render_live_section(profile: dict, repos: list, events: list, contributions:
 
 <table>
   <tr><th>PUBLIC COMMITS · {year}</th><th>PUBLIC PULL REQUESTS · {year}</th><th>STARS</th><th>PUBLIC BEST STREAK · {year}</th></tr>
-  <tr><td align="center"><strong>{contributions['totalCommitContributions']}</strong></td><td align="center"><strong>{contributions['totalPullRequestContributions']}</strong></td><td align="center"><strong>{stars}</strong></td><td align="center"><strong>{best} days</strong></td></tr>
+  <tr><td align="center"><strong>{contributions['totalCommitContributions']}</strong></td><td align="center"><strong>{contributions['totalPullRequestContributions']}</strong></td><td align="center"><strong>{stars}</strong></td><td align="center"><strong>{best_label}</strong></td></tr>
 </table>
 
 ### ▸ PROJECTS FROM GITHUB
@@ -259,7 +264,7 @@ def render_live_section(profile: dict, repos: list, events: list, contributions:
 ### ▸ PUBLIC ACTIVITY · {year}
 <img src="assets/contribution-heatmap.svg" width="100%" alt="GitHub contribution activity heatmap for {year}" />
 
-**Current streak:** {current} days · **Contributions this year:** {calendar['totalContributions']}
+**Current streak:** {current_label} · **Public contributions this year:** {calendar['totalContributions']}
 
 ### ▸ LATEST PUBLIC COMMITS
 {chr(10).join(latest)}
@@ -275,10 +280,10 @@ def main():
     year_start = f"{year}-01-01T00:00:00Z"
     profile = get_profile(token, year_start, now.isoformat().replace("+00:00", "Z"))
     repos = get_public_repositories(token)
-    events = get_recent_events(token)
+    latest_commits = get_latest_commits(token, repos)
     weather = get_weather()
     contribution_data = profile["contributionsCollection"]
-    live = render_live_section(profile, repos, events, contribution_data, weather, year)
+    live = render_live_section(profile, repos, latest_commits, contribution_data, weather, year)
     original = README.read_text(encoding="utf-8")
     if original.count(START) != 1 or original.count(END) != 1:
         raise RuntimeError("README must contain exactly one LIVE_PROFILE start/end marker pair.")
