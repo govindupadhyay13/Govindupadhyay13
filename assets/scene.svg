@@ -1,17 +1,193 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 370" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
-<title id="title">GOVIND UPADHYAY pixel studio</title><desc id="desc">Live pixel-art room with GitHub commits, Delhi weather, and programming language books.</desc>
-<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#171e2b"/><stop offset="1" stop-color="#202738"/></linearGradient><pattern id="brick" width="44" height="34" patternUnits="userSpaceOnUse"><path d="M0 33H44M22 0V17M0 17H44M0 0V17" fill="none" stroke="#293142" stroke-width="2"/></pattern></defs>
-<rect width="846" height="370" rx="16" fill="url(#wall)"/><rect width="846" height="292" rx="16" fill="url(#brick)" opacity=".34"/>
-<rect x="245" y="15" width="358" height="43" fill="#efe2c7" stroke="#0e1219" stroke-width="6"/><text x="424" y="45" text-anchor="middle" fill="#1e1b1a" font-family="monospace" font-size="23" font-weight="bold">GOVIND UPADHYAY</text>
-<rect x="48" y="53" width="184" height="142" fill="#222b3c" stroke="#0c121d" stroke-width="9"/><rect x="60" y="65" width="76" height="58" fill="#79c2f3"/><rect x="144" y="65" width="76" height="58" fill="#85cdf7"/><rect x="60" y="131" width="76" height="52" fill="#7fc5f4"/><rect x="144" y="131" width="76" height="52" fill="#77bff0"/>
-<circle cx="185" cy="92" r="13" fill="#ffd64c"/><path d="M73 80h28v8H73zM101 80h9v8h-9z" fill="#f3f6f7"/>
-<rect x="46" y="196" width="190" height="10" fill="#64432f"/><text x="141" y="220" text-anchor="middle" fill="#b9c3d2" font-family="monospace" font-size="8">CLEAR · 17°C · DELHI</text>
-<circle cx="789" cy="50" r="25" fill="#e7dfc9" stroke="#0e1219" stroke-width="5"/><path d="M789 32v18l13 6" fill="none" stroke="#252633" stroke-width="4"/><text x="789" y="88" text-anchor="middle" fill="#bdc5d0" font-family="monospace" font-size="9">10:09</text>
-<rect x="665" y="151" width="157" height="9" fill="#60422f"/><rect x="686" y="104" width="23" height="43" rx="2" fill="#4c91c8"/><rect x="690" y="109" width="15" height="3" fill="#ffffff" opacity=".22"/><text x="697" y="140" text-anchor="middle" fill="#111925" font-family="monospace" font-size="5">PYTHON</text><rect x="715" y="104" width="23" height="43" rx="2" fill="#ecc84b"/><rect x="719" y="109" width="15" height="3" fill="#ffffff" opacity=".22"/><text x="726" y="140" text-anchor="middle" fill="#111925" font-family="monospace" font-size="5">TYPESCR…</text><rect x="744" y="104" width="23" height="43" rx="2" fill="#e36c4f"/><rect x="748" y="109" width="15" height="3" fill="#ffffff" opacity=".22"/><text x="755" y="140" text-anchor="middle" fill="#111925" font-family="monospace" font-size="5">HTML</text><rect x="773" y="104" width="23" height="43" rx="2" fill="#8465b1"/><rect x="777" y="109" width="15" height="3" fill="#ffffff" opacity=".22"/><text x="784" y="140" text-anchor="middle" fill="#111925" font-family="monospace" font-size="5">JAVASCR…</text><rect x="674" y="151" width="145" height="8" fill="#765137"/>
-<rect x="300" y="75" width="330" height="170" fill="#333d4b" stroke="#111823" stroke-width="9"/><rect x="313" y="88" width="304" height="142" fill="#07100f"/><rect x="313" y="88" width="304" height="142" fill="#0b2117" opacity=".4"/>
-<text x="330" y="103" fill="#70e293" font-family="monospace" font-size="9">GITHUB / RECENT COMMITS</text><text x="332" y="112" fill="#70e293" font-family="monospace" font-size="10">$ Govindupadhyay13: Build custom live pixel-…</text><text x="332" y="132" fill="#70e293" font-family="monospace" font-size="10">$ Govindupadhyay13: Use live GitSkins visual…</text><text x="332" y="152" fill="#70e293" font-family="monospace" font-size="10">$ Govindupadhyay13: Align profile headline w…</text><text x="332" y="172" fill="#70e293" font-family="monospace" font-size="10">$ FinGuard.io: fix(disease-detection): add V…</text><rect x="420" y="245" width="85" height="14" fill="#313b49"/>
-<rect x="263" y="255" width="382" height="17" fill="#68452f"/><rect x="272" y="272" width="12" height="56" fill="#523927"/><rect x="624" y="272" width="12" height="56" fill="#523927"/><rect x="244" y="328" width="420" height="12" fill="#3c2c25"/>
-<rect x="237" y="224" width="50" height="36" fill="#965a3b"/><path d="M262 224v-38m0 12-17-10m17 2 17-11m-17 0v-12m0 26 18 2m-18 7-16 5" fill="none" stroke="#39a65c" stroke-width="7"/><rect x="249" y="218" width="28" height="6" fill="#70452e"/>
-<rect x="682" y="311" width="73" height="22" rx="10" fill="#e7a24f"/><rect x="704" y="298" width="43" height="20" rx="8" fill="#f0ad5d"/><rect x="704" y="293" width="12" height="13" fill="#f0ad5d"/><rect x="735" y="293" width="12" height="13" fill="#f0ad5d"/><rect x="707" y="300" width="4" height="4" fill="#382a26"/><path d="M682 319h-15v8h15m71-9h12v8h-12" fill="none" stroke="#f0ad5d" stroke-width="7"/><text x="759" y="280" fill="#8993a3" font-family="monospace" font-size="16">z</text><text x="774" y="267" fill="#8993a3" font-family="monospace" font-size="12">z</text>
-<rect y="340" width="846" height="30" fill="#171a20"/><rect y="340" width="846" height="7" fill="#64432f"/><path d="M14 356h250m18 0h150m20 0h310" stroke="#2d2928" stroke-width="4"/>
+<title id="title">GOVIND UPADHYAY pixel studio</title>
+<desc id="desc">Continuously animated pixel-art studio with live GitHub commits, Delhi weather, clock, and language bookshelf.</desc>
+<defs>
+  <linearGradient id="wall" x2="0" y2="1">
+    <stop stop-color="#151c29"/>
+    <stop offset="1" stop-color="#1f2738"/>
+  </linearGradient>
+  <pattern id="brick" width="44" height="34" patternUnits="userSpaceOnUse">
+    <path d="M0 33H44M22 0V17M0 17H44M0 0V17" fill="none" stroke="#283144" stroke-width="2"/>
+  </pattern>
+  <clipPath id="winClip">
+    <rect x="60" y="65" width="160" height="118"/>
+  </clipPath>
+  <clipPath id="termClip">
+    <rect x="316" y="109" width="298" height="116"/>
+  </clipPath>
+</defs>
+<style>
+  @keyframes scrollCommits {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-100px); }
+  }
+  @keyframes cloudDrift {
+    0% { transform: translateX(-60px); }
+    100% { transform: translateX(185px); }
+  }
+  @keyframes cloudDriftSlow {
+    0% { transform: translateX(-80px); }
+    100% { transform: translateX(190px); }
+  }
+  @keyframes steamRise {
+    0% { transform: translateY(0px); opacity: 0; }
+    25% { opacity: .75; }
+    100% { transform: translateY(-22px); opacity: 0; }
+  }
+  @keyframes zFloat {
+    0% { transform: translate(0px, 0px); opacity: 0; }
+    25% { opacity: .9; }
+    100% { transform: translate(10px, -22px); opacity: 0; }
+  }
+  @keyframes catBreathe {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(1.06); }
+  }
+  @keyframes lampGlow {
+    0%, 100% { opacity: .18; }
+    50% { opacity: .30; }
+  }
+  @keyframes blinkCursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes plantSway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2.5deg); }
+  }
+  @keyframes pulseSun {
+    0%, 100% { opacity: .16; }
+    50% { opacity: .34; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .2; }
+    50% { opacity: 1; }
+  }
+  .commits-track { animation: scrollCommits 14s linear infinite; }
+  .cloud-a { animation: cloudDrift 18s linear infinite; }
+  .cloud-b { animation: cloudDriftSlow 26s linear infinite; animation-delay: -11s; }
+  .steam-1 { animation: steamRise 2.6s ease-out infinite; }
+  .steam-2 { animation: steamRise 2.6s ease-out infinite; animation-delay: 1.3s; }
+  .z-1 { animation: zFloat 2.8s ease-out infinite; }
+  .z-2 { animation: zFloat 2.8s ease-out infinite; animation-delay: 1.4s; }
+  .cat-body { transform-box: fill-box; transform-origin: center bottom; animation: catBreathe 3.4s ease-in-out infinite; }
+  .lamp-cone { animation: lampGlow 4s ease-in-out infinite; }
+  .cursor { animation: blinkCursor 1s steps(1) infinite; }
+  .plant { transform-box: fill-box; transform-origin: center bottom; animation: plantSway 4.8s ease-in-out infinite; }
+  .sun-halo { animation: pulseSun 3.5s ease-in-out infinite; }
+  .twinkle-a { animation: twinkle 2.4s ease-in-out infinite; }
+  .twinkle-b { animation: twinkle 3.1s ease-in-out infinite; animation-delay: 1s; }
+</style>
+
+<!-- Wall -->
+<rect width="846" height="370" rx="16" fill="url(#wall)"/>
+<rect width="846" height="292" rx="16" fill="url(#brick)" opacity=".36"/>
+
+<!-- Nameplate -->
+<rect x="245" y="15" width="358" height="43" fill="#efe2c7" stroke="#0e1219" stroke-width="6"/>
+<text x="424" y="44" text-anchor="middle" fill="#1e1b1a" font-family="monospace" font-size="22" font-weight="bold" letter-spacing="1">GOVIND UPADHYAY</text>
+
+<!-- Window -->
+<rect x="48" y="53" width="184" height="142" fill="#222b3c" stroke="#0c121d" stroke-width="9"/>
+<g clip-path="url(#winClip)">
+  <rect x="60" y="65" width="80" height="60" fill="#6ab5ed"/>
+  <rect x="140" y="65" width="80" height="60" fill="#7cc4f5"/>
+  <rect x="60" y="125" width="80" height="58" fill="#70bcf1"/>
+  <rect x="140" y="125" width="80" height="58" fill="#65b0e8"/>
+  <circle cx="185" cy="92" r="14" fill="#ffd64c" class="sun-pulse"/><circle cx="185" cy="92" r="20" fill="#ffd64c" opacity=".18" class="sun-halo"/>
+  <g class="cloud-a">
+    <path d="M68 82h28v8H68zM74 76h16v6H74z" fill="#f3f7fb" opacity=".92"/>
+  </g>
+  <g class="cloud-b">
+    <path d="M90 144h34v8H90zM98 138h18v6H98z" fill="#eef4fa" opacity=".78"/>
+  </g>
+  
+</g>
+<!-- Window Mullions -->
+<rect x="136" y="61" width="8" height="126" fill="#222b3c"/>
+<rect x="56" y="123" width="168" height="8" fill="#222b3c"/>
+<rect x="46" y="196" width="190" height="10" fill="#64432f"/>
+<text x="141" y="221" text-anchor="middle" fill="#b9c3d2" font-family="monospace" font-size="8.5" letter-spacing="1">CLEAR · 17°C · DELHI</text>
+
+<!-- Wall Clock -->
+<circle cx="789" cy="50" r="25" fill="#e7dfc9" stroke="#0e1219" stroke-width="5"/>
+<circle cx="789" cy="50" r="2" fill="#252633"/>
+<line x1="789" y1="50" x2="789" y2="38" stroke="#252633" stroke-width="3.5" transform="rotate(311.5 789 50)"/>
+<line x1="789" y1="50" x2="789" y2="31" stroke="#252633" stroke-width="2.5" transform="rotate(138.0 789 50)"/>
+<line x1="789" y1="50" x2="789" y2="30" stroke="#c94f4f" stroke-width="1.5">
+  <animateTransform attributeName="transform" type="rotate" from="0 789 50" to="360 789 50" dur="60s" repeatCount="indefinite"/>
+</line>
+<text x="789" y="88" text-anchor="middle" fill="#bdc5d0" font-family="monospace" font-size="9">10:23 IST</text>
+
+<!-- Bookshelves -->
+<rect x="665" y="151" width="157" height="9" fill="#60422f"/>
+<rect x="678" y="102" width="23" height="45" rx="2" fill="#4c91c8"/><rect x="682" y="107" width="15" height="3" fill="#ffffff" opacity=".28"/><rect x="682" y="113" width="10" height="2" fill="#ffffff" opacity=".18"/><text x="689.5" y="140" text-anchor="middle" fill="#101722" font-family="monospace" font-size="5" font-weight="bold">TYPESC…</text><rect x="707" y="102" width="23" height="45" rx="2" fill="#ecc84b"/><rect x="711" y="107" width="15" height="3" fill="#ffffff" opacity=".28"/><rect x="711" y="113" width="10" height="2" fill="#ffffff" opacity=".18"/><text x="718.5" y="140" text-anchor="middle" fill="#101722" font-family="monospace" font-size="5" font-weight="bold">JAVASC…</text><rect x="736" y="102" width="23" height="45" rx="2" fill="#e36c4f"/><rect x="740" y="107" width="15" height="3" fill="#ffffff" opacity=".28"/><rect x="740" y="113" width="10" height="2" fill="#ffffff" opacity=".18"/><text x="747.5" y="140" text-anchor="middle" fill="#101722" font-family="monospace" font-size="5" font-weight="bold">PYTHON</text>
+<rect x="674" y="151" width="145" height="8" fill="#765137"/>
+<rect x="665" y="212" width="157" height="8" fill="#60422f"/>
+<rect x="692" y="194" width="18" height="18" fill="#3a4c63"/>
+<rect x="720" y="186" width="12" height="26" fill="#d9a441"/>
+<rect x="748" y="198" width="24" height="14" fill="#4f6d7a"/>
+
+<!-- Desk Lamp & Ambient Glow -->
+<polygon points="274,142 325,142 355,255 245,255" fill="#ffd970" class="lamp-cone"/>
+<rect x="284" y="114" width="32" height="26" fill="#ecc84b" stroke="#0f151f" stroke-width="3"/>
+<rect x="296" y="140" width="6" height="115" fill="#394352"/>
+<rect x="282" y="249" width="34" height="6" fill="#2a323e"/>
+
+<!-- Monitor -->
+<rect x="300" y="75" width="330" height="170" fill="#333d4b" stroke="#111823" stroke-width="9"/>
+<rect x="313" y="88" width="304" height="142" fill="#07100f"/>
+<rect x="313" y="88" width="304" height="142" fill="#0b2117" opacity=".45"/>
+<text x="328" y="103" fill="#70e293" font-family="monospace" font-size="9" font-weight="bold">GITHUB / RECENT COMMITS</text>
+<line x1="324" y1="108" x2="604" y2="108" stroke="#183a28" stroke-width="1"/>
+<g clip-path="url(#termClip)">
+  <g class="commits-track">
+    <text x="328" y="122" fill="#70e293" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>FinGuard.io: fix(disease-detection): add…</text><text x="328" y="142" fill="#56c785" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>TalkIt: feat: add direct executor CI pip…</text><text x="328" y="162" fill="#70e293" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>FinGuard.io: feat(blue-economy): upgrade…</text><text x="328" y="182" fill="#56c785" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>Govindupadhyay13: feat: build animated p…</text><text x="328" y="202" fill="#70e293" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>Digital_Twin: perf: tune hybrid BM25 rer…</text><text x="328" y="222" fill="#70e293" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>FinGuard.io: fix(disease-detection): add…</text><text x="328" y="242" fill="#56c785" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>TalkIt: feat: add direct executor CI pip…</text><text x="328" y="262" fill="#70e293" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>FinGuard.io: feat(blue-economy): upgrade…</text><text x="328" y="282" fill="#56c785" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>Govindupadhyay13: feat: build animated p…</text><text x="328" y="302" fill="#70e293" font-family="monospace" font-size="9.5"><tspan fill="#3fa364">$ </tspan>Digital_Twin: perf: tune hybrid BM25 rer…</text>
+  </g>
+</g>
+<rect x="328" y="216" width="6" height="10" fill="#70e293" class="cursor"/>
+<rect x="420" y="245" width="85" height="14" fill="#313b49"/>
+
+<!-- Desk -->
+<rect x="263" y="255" width="382" height="17" fill="#68452f"/>
+<rect x="272" y="272" width="12" height="56" fill="#523927"/>
+<rect x="624" y="272" width="12" height="56" fill="#523927"/>
+<rect x="244" y="328" width="420" height="12" fill="#3c2c25"/>
+
+<!-- Office Chair -->
+<rect x="435" y="266" width="54" height="46" rx="4" fill="#28313e"/>
+<rect x="456" y="312" width="12" height="22" fill="#1b212b"/>
+<rect x="438" y="332" width="48" height="6" fill="#1b212b"/>
+
+<!-- Coffee Mug & Rising Steam -->
+<rect x="576" y="232" width="22" height="23" rx="2" fill="#e6dfd3"/>
+<rect x="598" y="238" width="7" height="11" fill="none" stroke="#e6dfd3" stroke-width="3"/>
+<rect x="581" y="221" width="4" height="7" fill="#cbd5e1" class="steam-1"/>
+<rect x="589" y="219" width="4" height="7" fill="#cbd5e1" class="steam-2"/>
+
+<!-- Potted Plant -->
+<rect x="190" y="294" width="42" height="36" fill="#965a3b"/>
+<rect x="186" y="288" width="50" height="8" fill="#78462d"/>
+<g class="plant">
+  <path d="M211 288v-42m0 14-17-10m17 2 17-11m-17 0v-12m0 26 18 2m-18 7-16 5" fill="none" stroke="#39a65c" stroke-width="7"/>
+</g>
+
+<!-- Sleeping Cat -->
+<g class="cat-body">
+  <rect x="682" y="311" width="73" height="22" rx="10" fill="#e7a24f"/>
+  <rect x="704" y="298" width="43" height="20" rx="8" fill="#f0ad5d"/>
+  <rect x="704" y="293" width="12" height="13" fill="#f0ad5d"/>
+  <rect x="735" y="293" width="12" height="13" fill="#f0ad5d"/>
+  <rect x="711" y="303" width="5" height="2" fill="#382a26"/>
+  <rect x="731" y="303" width="5" height="2" fill="#382a26"/>
+  <path d="M682 319h-15v8h15m71-9h12v8h-12" fill="none" stroke="#f0ad5d" stroke-width="7"/>
+</g>
+<text x="756" y="286" fill="#9ba6b8" font-family="monospace" font-size="14" font-weight="bold" class="z-1">Z</text>
+<text x="770" y="274" fill="#9ba6b8" font-family="monospace" font-size="11" font-weight="bold" class="z-2">z</text>
+
+<!-- Floor -->
+<rect y="340" width="846" height="30" fill="#171a20"/>
+<rect y="340" width="846" height="7" fill="#64432f"/>
+<path d="M14 356h250m18 0h150m20 0h310" stroke="#2d2928" stroke-width="4"/>
+<text x="826" y="362" text-anchor="end" fill="#5e697a" font-family="monospace" font-size="8">PIXEL STUDIO · LIVE</text>
 </svg>

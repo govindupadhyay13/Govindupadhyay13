@@ -13,6 +13,10 @@
 </p>
 
 <p align="center">
+  <img src="assets/living_identity.svg" width="100%" alt="Animated living identity card with halftone portrait and live GitHub metrics" />
+</p>
+
+<p align="center">
   <img src="assets/profile.svg" width="100%" alt="About Govind Upadhyay and live GitHub statistics" />
 </p>
 
