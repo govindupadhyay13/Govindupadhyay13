@@ -22,7 +22,9 @@
   <animateTransform attributeName="transform" type="translate" from="0 -60" to="0 420" dur="6.5s" repeatCount="indefinite"/>
 </rect>
 
-<text x="46" y="38" fill="#6f8099" font-family="monospace" font-size="10" letter-spacing="2">CUSTOM STUDIO / LIVING IDENTITY</text>
+<text x="30" y="34" fill="#42d36c" font-family="monospace" font-size="14" font-weight="bold">&gt; ABOUT<tspan>_<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
+<text x="30" y="68" fill="#f2f5fa" font-family="Arial,sans-serif" font-size="23" font-weight="bold">Govind Upadhyay</text>
+<text x="30" y="95" fill="#c1c8d3" font-family="Arial,sans-serif" font-size="13">Software Engineering @ DTU building in AI/ML, computer vision, earth observation,</text>
 <circle cx="672" cy="34" r="3.5" fill="#3fe070">
   <animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite"/>
 </circle>
@@ -31,7 +33,7 @@
 <text x="46" y="106" fill="#4d88ff" font-family="monospace" font-size="11" letter-spacing="2.2">HELLO, WORLD. I&apos;M<tspan> _<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
 <text x="46" y="166" fill="url(#dotFont)" font-family="monospace" font-size="56" font-weight="bold" letter-spacing="2">Govind</text>
 <text x="46" y="224" fill="url(#dotFont)" font-family="monospace" font-size="56" font-weight="bold" letter-spacing="2">Upadhyay</text>
-<text x="46" y="264" fill="#d5dfed" font-family="monospace" font-size="14">Software Engineering @ DTU building in AI/ML, computer vision, earth observation,</text>
+<text x="46" y="264" fill="#d5dfed" font-family="monospace" font-size="14">Software Engineering @ DTU building in AI/ML, computer vision </text>
 <text x="46" y="264" fill="#d5dfed" font-family="monospace" font-size="14">LLMs, RAG, and end-to-end AI systems. Co-author of Trust.EO (ICMLDE 2026).</text>
 
 
