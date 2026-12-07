@@ -770,6 +770,7 @@ def svg_projects(repos: list, pinned_names: list[str]):
 
     clip_defs = []
     cards = []
+    project_cards = []
     for index, repo in enumerate(projects):
         x = 22 + (index % 2) * 411
         y = 55 + (index // 2) * 139
@@ -812,7 +813,7 @@ def svg_projects(repos: list, pinned_names: list[str]):
                 f"</g>"
             )
 
-        cards.append(
+        card_markup = (
             f'<rect x="{x}" y="{y}" width="397" height="126" rx="12" fill="#131922" stroke="#242e3b"/>'
             f'{icon_block}'
             f'<text x="{x + 111}" y="{y + 35}" fill="#eef1f6" font-family="monospace" font-size="13" font-weight="bold">{title}</text>'
@@ -824,8 +825,16 @@ def svg_projects(repos: list, pinned_names: list[str]):
             f'<rect x="{x + 290}" y="{y + 98}" width="12" height="12" rx="2" fill="{color}"/>'
             f'<text x="{x + 309}" y="{y + 108}" fill="#a9b1bc" font-family="Arial,sans-serif" font-size="10.5">{language}</text>'
         )
+        cards.append(card_markup)
+        project_cards.append(
+            (
+                repo["name"],
+                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} 397 126" role="img" aria-labelledby="title">'
+                f'<title id="title">{title}</title><defs>{clip_defs[-1]}</defs>{card_markup}</svg>',
+            )
+        )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 345" role="img" aria-labelledby="title">
+    combined_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 345" role="img" aria-labelledby="title">
 <title id="title">Pinned GitHub projects for {LOGIN}</title>
 <defs>{''.join(clip_defs)}</defs>
 <rect width="846" height="345" rx="15" fill="#0d1117"/>
@@ -833,6 +842,7 @@ def svg_projects(repos: list, pinned_names: list[str]):
 <path d="M165 28H820" stroke="#252c35" stroke-dasharray="4 5"/>
 {''.join(cards)}
 </svg>'''
+    return combined_svg, project_cards
 
 
 def svg_activity(calendar: dict, stats: dict):
@@ -1030,9 +1040,15 @@ def main():
     (assets / "profile.svg").write_text(
         svg_profile(profile, repos, stats, avatar_small) + "\n", encoding="utf-8"
     )
-    (assets / "projects.svg").write_text(
-        svg_projects(repos, pinned_names) + "\n", encoding="utf-8"
-    )
+    projects_svg, project_cards = svg_projects(repos, pinned_names)
+    (assets / "projects.svg").write_text(projects_svg + "\n", encoding="utf-8")
+    project_cards_dir = assets / "project-cards"
+    project_cards_dir.mkdir(exist_ok=True)
+    for repo_name, card_svg in project_cards:
+        filename = re.sub(r"[^a-z0-9._-]+", "-", repo_name.lower()).strip("-")
+        (project_cards_dir / f"{filename}.svg").write_text(
+            card_svg + "\n", encoding="utf-8"
+        )
     (assets / "activity.svg").write_text(
         svg_activity(calendar, stats) + "\n", encoding="utf-8"
     )
