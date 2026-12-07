@@ -2,7 +2,7 @@
 
 # Govind Upadhyay
 
-**Software Engineering @ DTU · AI/ML Researcher · Developer**
+**B.Tech SE @DTU | AI/ML Engineer | Machine Learning. Deep Learning PyTorch Information Retrieval | Bharti Airtel Scholar | 4x Hackathon Winner | 1x Case Comp winner | ML Researcher**
 
 [LinkedIn](https://linkedin.com/in/govindupadhyay1) · [Email](mailto:govindupadhyay1307@gmail.com) · [Repositories](https://github.com/govindupadhyay13)
 
