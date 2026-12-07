@@ -23,7 +23,6 @@
 </rect>
 
 <text x="30" y="34" fill="#42d36c" font-family="monospace" font-size="14" font-weight="bold">&gt; ABOUT<tspan>_<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
-<text x="30" y="68" fill="#f2f5fa" font-family="Arial,sans-serif" font-size="23" font-weight="bold">Govind Upadhyay</text>
 <circle cx="672" cy="34" r="3.5" fill="#3fe070">
   <animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite"/>
 </circle>
