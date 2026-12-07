@@ -10,7 +10,7 @@
     <rect x="28" y="56" width="576" height="112"/>
   </clipPath>
 </defs>
-<rect x="1" y="1" width="844" height="236" rx="15" fill="#131922" stroke="#242e3b"/>
+<rect x="1" y="1" width="844" height="190" rx="15" fill="#131922" stroke="#242e3b"/>
 <text x="28" y="27" fill="#42d36c" font-family="monospace" font-size="14" font-weight="bold">&gt; ACTIVITY<tspan>_<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
 <text x="30" y="53" fill="#8993a1" font-family="monospace" font-size="8">LAST 12 MONTHS</text>
 <text x="52" y="43" fill="#8993a1" font-family="monospace" font-size="8">JAN</text><text x="107" y="43" fill="#8993a1" font-family="monospace" font-size="8">FEB</text><text x="151" y="43" fill="#8993a1" font-family="monospace" font-size="8">MAR</text><text x="195" y="43" fill="#8993a1" font-family="monospace" font-size="8">APR</text><text x="239" y="43" fill="#8993a1" font-family="monospace" font-size="8">MAY</text><text x="294" y="43" fill="#8993a1" font-family="monospace" font-size="8">JUN</text><text x="338" y="43" fill="#8993a1" font-family="monospace" font-size="8">JUL</text><text x="382" y="43" fill="#8993a1" font-family="monospace" font-size="8">AUG</text><text x="437" y="43" fill="#8993a1" font-family="monospace" font-size="8">SEP</text><text x="481" y="43" fill="#8993a1" font-family="monospace" font-size="8">OCT</text><text x="536" y="43" fill="#8993a1" font-family="monospace" font-size="8">NOV</text><text x="580" y="43" fill="#8993a1" font-family="monospace" font-size="8">DEC</text>
@@ -22,10 +22,10 @@
     <animateTransform attributeName="transform" type="translate" from="0 0" to="610 0" dur="7s" repeatCount="indefinite"/>
   </rect>
 </g>
-<text x="675" y="68" fill="#8993a1" font-family="monospace" font-size="9" letter-spacing="1">CURRENT STREAK</text>
-<text x="675" y="92" fill="#f1f3f7" font-family="Arial,sans-serif" font-size="19" font-weight="bold">1 day</text>
-<text x="675" y="125" fill="#8993a1" font-family="monospace" font-size="9" letter-spacing="1">BEST STREAK</text>
-<text x="675" y="149" fill="#f1f3f7" font-family="Arial,sans-serif" font-size="19" font-weight="bold">9 days</text>
-<text x="675" y="181" fill="#8993a1" font-family="monospace" font-size="9" letter-spacing="1">LAST 12 MONTHS</text>
-<text x="675" y="207" fill="#f1f3f7" font-family="Arial,sans-serif" font-size="20" font-weight="bold">430</text>
+<text x="675" y="28" fill="#8993a1" font-family="monospace" font-size="9" letter-spacing="1">CURRENT STREAK</text>
+<text x="675" y="52" fill="#f1f3f7" font-family="Arial,sans-serif" font-size="19" font-weight="bold">1 day</text>
+<text x="675" y="85" fill="#8993a1" font-family="monospace" font-size="9" letter-spacing="1">BEST STREAK</text>
+<text x="675" y="109" fill="#f1f3f7" font-family="Arial,sans-serif" font-size="19" font-weight="bold">9 days</text>
+<text x="675" y="141" fill="#8993a1" font-family="monospace" font-size="9" letter-spacing="1">LAST 12 MONTHS</text>
+<text x="675" y="167" fill="#f1f3f7" font-family="Arial,sans-serif" font-size="20" font-weight="bold">430</text>
 </svg>
