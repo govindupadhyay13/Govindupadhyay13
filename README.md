@@ -3,17 +3,13 @@
 </p>
 
 <p align="center">
-  <img src="assets/scene.svg" width="100%" alt="Live pixel-art studio with Govind's latest GitHub commits and Delhi weather" />
-</p>
-
-<p align="center">
   <a href="https://github.com/govindupadhyay13"><img src="assets/badges/github.svg" alt="GitHub" /></a>&nbsp;
   <a href="https://linkedin.com/in/govindupadhyay1"><img src="assets/badges/linkedin.svg" alt="LinkedIn" /></a>&nbsp;
   <a href="mailto:govindupadhyay1307@gmail.com"><img src="assets/badges/gmail.svg" alt="Gmail" /></a>
 </p>
 
 <p align="center">
-  <img src="assets/profile.svg" width="100%" alt="About Govind Upadhyay and live GitHub statistics" />
+  <img src="assets/scene.svg" width="100%" alt="Live pixel-art studio with Govind's latest GitHub commits and Delhi weather" />
 </p>
 
 <p align="center">
