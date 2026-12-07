@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/govindupadhyay13">GitHub</a> ·
-  <a href="https://linkedin.com/in/govindupadhyay1">LinkedIn</a> ·
-  <a href="mailto:govindupadhyay1307@gmail.com">Email</a>
+  <a href="https://github.com/govindupadhyay13"><img src="assets/badges/github.svg" alt="GitHub" /></a>&nbsp;
+  <a href="https://linkedin.com/in/govindupadhyay1"><img src="assets/badges/linkedin.svg" alt="LinkedIn" /></a>&nbsp;
+  <a href="mailto:govindupadhyay1307@gmail.com"><img src="assets/badges/gmail.svg" alt="Gmail" /></a>
 </p>
 
 <p align="center">
@@ -26,6 +26,12 @@
 
 <p align="center">
   <img src="assets/activity.svg" width="100%" alt="Live public GitHub contribution activity" />
+</p>
+
+<p align="center">
+  <a href="https://leetcode.com/u/GoWind_/">
+    <img src="assets/leetcode.svg" width="100%" alt="Live LeetCode statistics for GoWind_" />
+  </a>
 </p>
 
 ## About
