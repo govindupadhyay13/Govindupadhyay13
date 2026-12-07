@@ -21,7 +21,7 @@
 <rect width="846" height="292" rx="16" fill="url(#brick)" opacity=".36"/>
 
 <rect x="245" y="15" width="358" height="43" fill="#efe2c7" stroke="#0e1219" stroke-width="6"/>
-<text x="424" y="44" text-anchor="middle" fill="#1e1b1a" font-family="monospace" font-size="22" font-weight="bold" letter-spacing="1">GOVIND UPADHYAY</text>
+<text x="424" y="44" text-anchor="middle" fill="#1e1b1a" font-family="monospace" font-size="22" font-weight="bold" letter-spacing="1">RECENT COMMITS</text>
 
 <rect x="48" y="53" width="184" height="142" fill="#222b3c" stroke="#0c121d" stroke-width="9"/>
 <g clip-path="url(#winClip)">
