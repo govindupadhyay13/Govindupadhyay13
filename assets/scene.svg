@@ -3,8 +3,8 @@
 <desc id="desc">Continuously animated pixel-art studio with live GitHub commits, Delhi weather, clock, and language bookshelf.</desc>
 <defs>
   <linearGradient id="wall" x2="0" y2="1">
-    <stop stop-color="#151c29"/>
-    <stop offset="1" stop-color="#1f2738"/>
+    <stop stop-color="#152031"/>
+    <stop offset="1" stop-color="#152031"/>
   </linearGradient>
   <pattern id="brick" width="44" height="34" patternUnits="userSpaceOnUse">
     <path d="M0 33H44M22 0V17M0 17H44M0 0V17" fill="none" stroke="#283144" stroke-width="2"/>
