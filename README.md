@@ -16,7 +16,7 @@
 
 <table>
   <tr><th>PUBLIC COMMITS · 2026</th><th>PUBLIC PULL REQUESTS · 2026</th><th>STARS</th><th>PUBLIC BEST STREAK · 2026</th></tr>
-  <tr><td align="center"><strong>225</strong></td><td align="center"><strong>3</strong></td><td align="center"><strong>8</strong></td><td align="center"><strong>9 days</strong></td></tr>
+  <tr><td align="center"><strong>226</strong></td><td align="center"><strong>3</strong></td><td align="center"><strong>8</strong></td><td align="center"><strong>9 days</strong></td></tr>
 </table>
 
 ### ▸ PROJECTS FROM GITHUB
@@ -25,10 +25,12 @@
 ### ▸ PUBLIC ACTIVITY · 2026
 <img src="assets/contribution-heatmap.svg" width="100%" alt="GitHub contribution activity heatmap for 2026" />
 
-**Current streak:** 1 days · **Contributions this year:** 413
+**Current streak:** 1 day · **Public contributions this year:** 414
 
 ### ▸ LATEST PUBLIC COMMITS
-- No recent public push events were returned by GitHub.
+- [`4aec4b5`](https://github.com/govindupadhyay13/Govindupadhyay13/commit/4aec4b50753f9fcc28d9f86168030e1fecc4d17a) **Govindupadhyay13** — Copy LinkedIn bio to profile README
+- [`ea5d03b`](https://github.com/govindupadhyay13/Govindupadhyay13/commit/ea5d03ba746bcdcab435f506d299649955cb4d4e) **Govindupadhyay13** — Build dynamic pixel-art profile README
+- [`ecab8e6`](https://github.com/govindupadhyay13/Govindupadhyay13/commit/ecab8e64da173917cec30e022b34558dfc8ada62) **Govindupadhyay13** — Update GitHub username in README.md
 <!-- LIVE_PROFILE:END -->
 
 ## About
