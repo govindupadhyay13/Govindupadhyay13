@@ -12,18 +12,16 @@
   <img src="assets/scene.svg" width="100%" alt="Live pixel-art studio with Govind's latest GitHub commits and Delhi weather" />
 </p>
 
-## Projects
+<p align="center">
+  <img src="assets/projects.svg" width="100%" alt="Project cards for Govind's GitHub repositories" />
+</p>
 
-<table>
-  <tr>
-    <td><a href="https://github.com/govindupadhyay13/FinGuard.io"><img src="assets/project-cards/finguard.io.svg" width="397" alt="FinGuard.io project card" /></a></td>
-    <td><a href="https://github.com/govindupadhyay13/Agentic_deep_reseacher"><img src="assets/project-cards/agentic_deep_reseacher.svg" width="397" alt="Agentic deep researcher project card" /></a></td>
-  </tr>
-  <tr>
-    <td><a href="https://github.com/govindupadhyay13/Digital_Twin"><img src="assets/project-cards/digital_twin.svg" width="397" alt="Digital Twin project card" /></a></td>
-    <td><a href="https://github.com/govindupadhyay13/TalkIt"><img src="assets/project-cards/talkit.svg" width="397" alt="TalkIt project card" /></a></td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/govindupadhyay13/FinGuard.io">FinGuard.io</a>&nbsp;·&nbsp;
+  <a href="https://github.com/govindupadhyay13/Agentic_deep_reseacher">Agentic_deep_reseacher</a>&nbsp;·&nbsp;
+  <a href="https://github.com/govindupadhyay13/Digital_Twin">Digital_Twin</a>&nbsp;·&nbsp;
+  <a href="https://github.com/govindupadhyay13/TalkIt">TalkIt</a>
+</p>
 
 <p align="center">
   <img src="assets/activity.svg" width="100%" alt="Live public GitHub contribution activity" />
