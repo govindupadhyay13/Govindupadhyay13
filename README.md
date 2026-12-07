@@ -9,6 +9,26 @@
 </div>
 
 <!-- LIVE_PROFILE:START -->
+<div align="center">
+  <img src="assets/profile-dashboard.svg" width="100%" alt="Live pixel-art GitHub profile dashboard" />
+  <p><sub>Public GitHub activity, repository data, contribution history, and live Delhi weather — refreshed daily.</sub></p>
+</div>
+
+<table>
+  <tr><th>PUBLIC COMMITS · 2026</th><th>PUBLIC PULL REQUESTS · 2026</th><th>STARS</th><th>PUBLIC BEST STREAK · 2026</th></tr>
+  <tr><td align="center"><strong>225</strong></td><td align="center"><strong>3</strong></td><td align="center"><strong>8</strong></td><td align="center"><strong>9 days</strong></td></tr>
+</table>
+
+### ▸ PROJECTS FROM GITHUB
+<table><tr><td width="50%" valign="top"><a href="https://github.com/govindupadhyay13/FinGuard.io"><strong>FinGuard.io</strong></a><br/><sub>FinGuard is an AI-powered aquaculture monitoring and disease detection platform designed specifically for small-sca</sub><br/><sub>★ 1 · TypeScript</sub></td><td width="50%" valign="top"><a href="https://github.com/govindupadhyay13/DATA-PRE-PROCESSING"><strong>DATA-PRE-PROCESSING</strong></a><br/><sub>A basic repo discussing how Ordinal Encoding, OneHot Encoding and Imputation can be done manually using basic libra</sub><br/><sub>★ 1 · Python</sub></td></tr><tr><td width="50%" valign="top"><a href="https://github.com/govindupadhyay13/Hackdays_DTU.AI"><strong>Hackdays_DTU.AI</strong></a><br/><sub>A BASIC CHATBOT FOR DTU&#x27;S GRIVIANCE SOLVING AND CIERCULAR INTERPRETATION</sub><br/><sub>★ 1 · Python</sub></td><td width="50%" valign="top"><a href="https://github.com/govindupadhyay13/HAND_GESTURE_DETECTION"><strong>HAND_GESTURE_DETECTION</strong></a><br/><sub>An open-source project.</sub><br/><sub>★ 1 · Python</sub></td></tr></table>
+
+### ▸ PUBLIC ACTIVITY · 2026
+<img src="assets/contribution-heatmap.svg" width="100%" alt="GitHub contribution activity heatmap for 2026" />
+
+**Current streak:** 1 days · **Contributions this year:** 413
+
+### ▸ LATEST PUBLIC COMMITS
+- No recent public push events were returned by GitHub.
 <!-- LIVE_PROFILE:END -->
 
 ## About
