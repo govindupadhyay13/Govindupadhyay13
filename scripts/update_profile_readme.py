@@ -873,7 +873,7 @@ def svg_activity(calendar: dict, stats: dict):
                 f"{pulse}<title>{date.isoformat()}: {count} contributions</title></rect>"
             )
     current, best = stats["current_streak"], stats["best_streak"]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 238" role="img" aria-labelledby="title" shape-rendering="crispEdges">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="846" height="238" viewBox="0 0 846 238" role="img" aria-labelledby="title" shape-rendering="crispEdges">
 <title id="title">Live GitHub contribution activity</title>
 <defs>
   <linearGradient id="actScan" x1="0" y1="0" x2="1" y2="0">
@@ -882,16 +882,18 @@ def svg_activity(calendar: dict, stats: dict):
     <stop offset="100%" stop-color="#42d36c" stop-opacity="0"/>
   </linearGradient>
   <clipPath id="gridClip">
-    <rect x="28" y="56" width="576" height="80"/>
+    <rect x="28" y="56" width="576" height="112"/>
   </clipPath>
 </defs>
 <rect x="1" y="1" width="844" height="236" rx="15" fill="#131922" stroke="#242e3b"/>
-<text x="28" y="35" fill="#42d36c" font-family="monospace" font-size="14" font-weight="bold">&gt; ACTIVITY<tspan>_<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
+<text x="28" y="27" fill="#42d36c" font-family="monospace" font-size="14" font-weight="bold">&gt; ACTIVITY<tspan>_<animate attributeName="opacity" values="1;0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
 <text x="30" y="53" fill="#8993a1" font-family="monospace" font-size="8">LAST 12 MONTHS</text>
 {''.join(labels)}
+<g transform="translate(0 58) scale(1 1.4) translate(0 -58)">
 {''.join(cells)}
+</g>
 <g clip-path="url(#gridClip)">
-  <rect x="0" y="56" width="38" height="80" fill="url(#actScan)">
+  <rect x="0" y="56" width="38" height="112" fill="url(#actScan)">
     <animateTransform attributeName="transform" type="translate" from="0 0" to="610 0" dur="7s" repeatCount="indefinite"/>
   </rect>
 </g>
