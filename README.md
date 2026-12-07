@@ -1,37 +1,32 @@
-<div align="center">
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/hero?username=govindupadhyay13&amp;theme=studio&amp;mode=dark" width="100%" alt="Live pixel-art studio with Govind Upadhyay's GitHub activity" />
+</p>
 
-# Govind Upadhyay
+<p align="center">
+  <sub>The window shows Delhi weather, the monitor pulls my latest commits, and the shelf reflects the languages I use.</sub>
+</p>
 
-**B.Tech SE @DTU | AI/ML Engineer | Machine Learning. Deep Learning PyTorch Information Retrieval | Bharti Airtel Scholar | 4x Hackathon Winner | 1x Case Comp winner | ML Researcher**
+<p align="center">
+  <a href="https://github.com/govindupadhyay13">GitHub</a> ·
+  <a href="https://linkedin.com/in/govindupadhyay1">LinkedIn</a> ·
+  <a href="mailto:govindupadhyay1307@gmail.com">Email</a>
+</p>
 
-[LinkedIn](https://linkedin.com/in/govindupadhyay1) · [Email](mailto:govindupadhyay1307@gmail.com) · [Repositories](https://github.com/govindupadhyay13)
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/stats?username=govindupadhyay13&amp;theme=studio" width="100%" alt="Live GitHub profile stats and about card" />
+</p>
 
-</div>
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/stack?username=govindupadhyay13&amp;theme=studio" width="100%" alt="Live language and technology stack" />
+</p>
 
-<!-- LIVE_PROFILE:START -->
-<div align="center">
-  <img src="assets/profile-dashboard.svg" width="100%" alt="Live pixel-art GitHub profile dashboard" />
-  <p><sub>Public GitHub activity, repository data, contribution history, and live Delhi weather — refreshed daily.</sub></p>
-</div>
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/projects?username=govindupadhyay13&amp;theme=studio" width="100%" alt="Live GitHub project cards" />
+</p>
 
-<table>
-  <tr><th>PUBLIC COMMITS · 2026</th><th>PUBLIC PULL REQUESTS · 2026</th><th>STARS</th><th>PUBLIC BEST STREAK · 2026</th></tr>
-  <tr><td align="center"><strong>227</strong></td><td align="center"><strong>3</strong></td><td align="center"><strong>8</strong></td><td align="center"><strong>9 days</strong></td></tr>
-</table>
-
-### ▸ PROJECTS FROM GITHUB
-<table><tr><td width="50%" valign="top"><a href="https://github.com/govindupadhyay13/FinGuard.io"><strong>FinGuard.io</strong></a><br/><sub>FinGuard is an AI-powered aquaculture monitoring and disease detection platform designed specifically for small-sca</sub><br/><sub>★ 1 · TypeScript</sub></td><td width="50%" valign="top"><a href="https://github.com/govindupadhyay13/DATA-PRE-PROCESSING"><strong>DATA-PRE-PROCESSING</strong></a><br/><sub>A basic repo discussing how Ordinal Encoding, OneHot Encoding and Imputation can be done manually using basic libra</sub><br/><sub>★ 1 · Python</sub></td></tr><tr><td width="50%" valign="top"><a href="https://github.com/govindupadhyay13/Hackdays_DTU.AI"><strong>Hackdays_DTU.AI</strong></a><br/><sub>A BASIC CHATBOT FOR DTU&#x27;S GRIVIANCE SOLVING AND CIERCULAR INTERPRETATION</sub><br/><sub>★ 1 · Python</sub></td><td width="50%" valign="top"><a href="https://github.com/govindupadhyay13/HAND_GESTURE_DETECTION"><strong>HAND_GESTURE_DETECTION</strong></a><br/><sub>An open-source project.</sub><br/><sub>★ 1 · Python</sub></td></tr></table>
-
-### ▸ PUBLIC ACTIVITY · 2026
-<img src="assets/contribution-heatmap.svg" width="100%" alt="GitHub contribution activity heatmap for 2026" />
-
-**Current streak:** 1 day · **Public contributions this year:** 415
-
-### ▸ LATEST PUBLIC COMMITS
-- [`4aec4b5`](https://github.com/govindupadhyay13/Govindupadhyay13/commit/4aec4b50753f9fcc28d9f86168030e1fecc4d17a) **Govindupadhyay13** — Copy LinkedIn bio to profile README
-- [`ea5d03b`](https://github.com/govindupadhyay13/Govindupadhyay13/commit/ea5d03ba746bcdcab435f506d299649955cb4d4e) **Govindupadhyay13** — Build dynamic pixel-art profile README
-- [`ecab8e6`](https://github.com/govindupadhyay13/Govindupadhyay13/commit/ecab8e64da173917cec30e022b34558dfc8ada62) **Govindupadhyay13** — Update GitHub username in README.md
-<!-- LIVE_PROFILE:END -->
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/heatmap?username=govindupadhyay13&amp;theme=studio" width="100%" alt="Live GitHub contribution activity" />
+</p>
 
 ## About
 
@@ -85,7 +80,7 @@ FastAPI, LangGraph, ChromaDB, and Gemini-powered conversational retrieval with s
 
 Hands-free computer interaction using MediaPipe, KNN classification, a React/Vite frontend, Node.js/WebSocket backend, and desktop automation.
 
-### Technical Stack
+## Technical Stack
 
 - **AI / ML:** PyTorch, TensorFlow, Scikit-learn, Hugging Face, MediaPipe, OpenCV, deep learning, computer vision, information retrieval.
 - **Backend:** FastAPI, Node.js, Express.js, REST APIs, WebSockets.
@@ -113,14 +108,6 @@ Hands-free computer interaction using MediaPipe, KNN classification, a React/Vit
 - **Yuvaan DTU:** Corporate Executive.
 - **Fresources:** Contributor to a student-run resource platform.
 
-## Let's Connect
-
-I'm always interested in discussing AI research, engineering projects, hackathons, and opportunities to collaborate.
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/govindupadhyay1)
-[![Email](https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:govindupadhyay1307@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/govindupadhyay13)
-
-<sub>Dashboard refreshes daily using public GitHub API data and Open-Meteo weather. Contribution statistics and project cards show public activity only.</sub>
-
-<p align="center"><i>Build things, learn relentlessly, and turn ideas into working systems.</i></p>
+<p align="center">
+  <sub>Live sections rendered from public GitHub data by <a href="https://www.gitskins.com">GitSkins</a>.</sub>
+</p>
