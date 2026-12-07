@@ -3,10 +3,6 @@
 </p>
 
 <p align="center">
-  <sub>The window shows the weather in Delhi right now. The monitor scrolls my latest commits; the shelf holds a book for each language I use.</sub>
-</p>
-
-<p align="center">
   <a href="https://github.com/govindupadhyay13"><img src="assets/badges/github.svg" alt="GitHub" /></a>&nbsp;
   <a href="https://linkedin.com/in/govindupadhyay1"><img src="assets/badges/linkedin.svg" alt="LinkedIn" /></a>&nbsp;
   <a href="mailto:govindupadhyay1307@gmail.com"><img src="assets/badges/gmail.svg" alt="Gmail" /></a>
