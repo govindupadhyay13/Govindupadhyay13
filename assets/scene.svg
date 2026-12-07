@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 370" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
-<title id="title">GOVIND UPADHYAY pixel studio</title>
+<title id="title">RECENT COMMITS pixel studio</title
 <desc id="desc">Continuously animated pixel-art studio with live GitHub commits, Delhi weather, clock, and language bookshelf.</desc>
 <defs>
   <linearGradient id="wall" x2="0" y2="1">
@@ -72,7 +72,7 @@
 <rect x="300" y="75" width="330" height="170" fill="#333d4b" stroke="#111823" stroke-width="9"/>
 <rect x="313" y="88" width="304" height="142" fill="#07100f"/>
 <rect x="313" y="88" width="304" height="142" fill="#0b2117" opacity=".45"/>
-<text x="328" y="103" fill="#70e293" font-family="monospace" font-size="9" font-weight="bold">GITHUB / RECENT COMMITS</text>
+<text x="328" y="103" fill="#70e293" font-family="monospace" font-size="9" font-weight="bold">GITHUB</text>
 <line x1="324" y1="108" x2="604" y2="108" stroke="#183a28" stroke-width="1"/>
 <g clip-path="url(#termClip)">
   <g>
