@@ -14,9 +14,16 @@
 
 ## Projects
 
-| [FinGuard.io](https://github.com/govindupadhyay13/FinGuard.io) | [Agentic_deep_reseacher](https://github.com/govindupadhyay13/Agentic_deep_reseacher) |
-| --- | --- |
-| [Digital_Twin](https://github.com/govindupadhyay13/Digital_Twin) | [TalkIt](https://github.com/govindupadhyay13/TalkIt) |
+<table>
+  <tr>
+    <td><a href="https://github.com/govindupadhyay13/FinGuard.io"><strong>FinGuard.io</strong></a></td>
+    <td><a href="https://github.com/govindupadhyay13/Agentic_deep_reseacher"><strong>Agentic_deep_reseacher</strong></a></td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/govindupadhyay13/Digital_Twin"><strong>Digital_Twin</strong></a></td>
+    <td><a href="https://github.com/govindupadhyay13/TalkIt"><strong>TalkIt</strong></a></td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="assets/activity.svg" width="100%" alt="Live public GitHub contribution activity" />
